@@ -1,7 +1,8 @@
+
 import axios from "axios";
 
 const axiosInstance = axios.create({
-  baseURL: "http://16.176.4.16:9090",
+  baseURL: "https://jobportal-project-7m46.onrender.com",
 });
 
 export default axiosInstance;
