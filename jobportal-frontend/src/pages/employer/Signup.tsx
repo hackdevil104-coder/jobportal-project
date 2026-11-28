@@ -31,7 +31,7 @@ const handleSubmit = async (e: React.FormEvent) => {
   }
 
   try {
-    const response = await axios.post("http://16.176.4.16:9090/employer/signup", {
+  const response = await axios.post("https://jobportal-project-7m46.onrender.com/employer/signup", {
       companyName: formData.companyName,
       email: formData.email,
       password: formData.password

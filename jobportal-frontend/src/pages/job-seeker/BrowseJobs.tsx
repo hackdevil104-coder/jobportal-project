@@ -35,23 +35,27 @@ const BrowseJobs = () => {
     resolver: zodResolver(applicationSchema),
   });
 
-  //  Fetch jobs from backend
-  useEffect(() => {
-    const fetchJobs = async () => {
-      try {
-        const res = await axios.get("http://16.176.4.16:9090/job/list"); //  change URL if needed
-        setJobs(res.data || []);
-      } catch (err) {
-        console.error("❌ Error fetching jobs:", err);
-        toast({
-          title: "Error loading jobs",
-          description: "Unable to fetch jobs from server.",
-          variant: "destructive",
-        });
-      }
-    };
-    fetchJobs();
-  }, []);
+// Fetch jobs from backend
+useEffect(() => {
+  const fetchJobs = async () => {
+    try {
+      const res = await axios.get(
+        "https://jobportal-project-7m46.onrender.com/job/list"
+      );
+
+      setJobs(res.data || []);
+    } catch (err) {
+      console.error("❌ Error fetching jobs:", err);
+      toast({
+        title: "Error loading jobs",
+        description: "Unable to fetch jobs from server.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  fetchJobs();
+}, []);
 
   // 🔹 Filter jobs
   const filteredJobs = jobs.filter((job) =>
